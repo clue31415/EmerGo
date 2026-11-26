@@ -1,0 +1,78 @@
+
+import React, { useEffect, useState } from "react";
+
+function WaitingResponse() {
+  const [elapsed, setElapsed] = useState(7);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setElapsed((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (seconds) => {
+    const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const sec = String(seconds % 60).padStart(2, "0");
+    return `${min}:${sec}`;
+  };
+
+  const handleCancel = () => {
+    if (window.confirm("병원 수용 요청을 취소하시겠습니까?")) {
+      alert("수용 요청이 취소되었습니다.");
+    }
+  };
+
+  return (
+    <div className="waiting-container">
+      <div className="waiting-circle circle-outer"></div>
+      <div className="waiting-circle circle-middle"></div>
+      <div className="hospital-icon">
+        H
+      </div>
+
+      <div className="waiting-status">
+        병원 응답 대기 중
+      </div>
+
+      <div className="waiting-title">
+        A병원에
+        <br />
+        수용 요청을 보냈습니다
+      </div>
+
+      <div className="waiting-description">
+        병원에서 환자 정보를 확인하고 있습니다.
+        <br />
+        응답까지 평균 1~2분이 소요됩니다.
+      </div>
+
+      <div className="waiting-divider"></div>
+
+      <div className="waiting-time-label">
+        요청 후 경과 시간
+      </div>
+
+      <div className="waiting-time">
+        {formatTime(elapsed)}
+      </div>
+
+      <button
+        className="waiting-history-button"
+        onClick={() => alert("요청 내역 페이지로 이동합니다.")}
+      >
+        요청 내역 보기
+      </button>
+
+      <button
+        className="waiting-cancel-button"
+        onClick={handleCancel}
+      >
+        요청 취소
+      </button>
+    </div>
+  );
+}
+
+export default WaitingResponse;

@@ -1,24 +1,70 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
+import Home from "./home";
+import HospitalDetail from "./hospitalDetail";
+import PatientRegistration from "./patientRegistration";
+import Recommendations from "./recommendations";
+import AcceptanceRequest from "./acceptanceRequest";
+import WaitingResponse from "./waitingResponse";
+import TransferConfirmed from "./transferConfirmed";
+import RequestHistory from "./requestHistory";
+import HospitalMap from "./hospitalMap";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<Home />} />
+
+          <Route
+            path="/hospital/:id"
+            element={<HospitalDetail />}
+          />
+
+          <Route
+            path="/patientRegistration"
+            element={<PatientRegistration />}
+          />
+
+          <Route
+            path="/recommendations"
+            element={<Recommendations />}
+          />
+
+          <Route
+            path="/acceptanceRequest"
+            element={<AcceptanceRequest />}
+          />
+
+          <Route
+            path="/waitingResponse"
+            element={<WaitingResponse />}
+          />
+
+          <Route
+            path="/transferConfirmed"
+            element={<TransferConfirmed />}
+          />
+
+          <Route
+            path="/requestHistory"
+            element={<RequestHistory />}
+          />
+
+          <Route
+            path="/hospitalMap"
+            element={<HospitalMap />}
+          />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
