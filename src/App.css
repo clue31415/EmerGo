@@ -183,11 +183,6 @@ button {
   font-weight: 700;
 }
 
-/* 병원 섹션 */
-.hospital-section {
-  margin: 25px 18px 0;
-}
-
 .section-title {
   display: flex;
   align-items: center;
@@ -250,16 +245,17 @@ button {
   margin-left: 2px;
   font-size: 11px;
   color: #68778a;
+  text-align: left;
+  align-self: flex-start;
 }
 
 /* 병상 및 의료진 정보 */
 .hospital-info {
-  height: 40px;
   margin-top: 9px;
   padding: 4px 11px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 1px;
   background: #f6f8fb;
   border-radius: 8px;
 }
@@ -2074,7 +2070,7 @@ button {
   z-index: 2;
 }
 
-.hospital-info {
+.map-hospital-info {
   width: calc(100% - 20px);
   height: 239px;
   position: absolute;
@@ -2083,6 +2079,7 @@ button {
   background: #fff;
   border-radius: 17px;
 }
+
 
 .info-handle {
   width: 35px;
@@ -2109,7 +2106,7 @@ button {
   font-weight: bold;
 }
 
-.hospital-info h2 {
+.map-hospital-info h2 {
   position: absolute;
   top: 53px;
   left: 16px;
@@ -2118,7 +2115,7 @@ button {
   color: #182230;
 }
 
-.hospital-distance {
+.map-hospital-distance {
   position: absolute;
   top: 85px;
   left: 16px;
@@ -2174,4 +2171,202 @@ button {
 .request-button:disabled {
   background: #AAB4C0;
   cursor: not-allowed;
+}
+
+
+
+/* 병원 목록 영역 */
+.app-container .hospital-section {
+  width: auto;
+  padding: 10px 10px 100px;
+  box-sizing: border-box;
+}
+
+.app-container .hospital-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* 병원 카드 */
+.app-container .hospital-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  height: auto;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 13px;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow: visible;
+}
+
+/* 병원 이름 */
+.app-container .hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.app-container .hospital-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #182230;
+}
+
+.app-container .hospital-arrow {
+  font-size: 23px;
+  color: #68778a;
+}
+
+/* 거리 */
+.app-container .hospital-distance {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  color: #68778a;
+}
+
+/* 병원 정보 */
+.app-container .hospital-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.app-container .info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.app-container .info-label {
+  display: block;
+  font-size: 11px;
+  color: #68778a;
+}
+
+.app-container .info-value,
+.app-container .doctor-count {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #182230;
+}
+
+/* 수용 상태 */
+.app-container .status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.app-container .status.available {
+  color: #159a69;
+  background: #e5f7ef;
+}
+
+.app-container .status.unavailable {
+  color: #d43d43;
+  background: #fee9e9;
+}
+
+
+.hospital-section {
+  width: auto;
+  margin: 25px 10px 0;
+  padding: 10px 10px 100px;
+  box-sizing: border-box;
+}
+
+.hospital-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.hospital-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 145px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 13px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hospital-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #182230;
+}
+
+.hospital-arrow {
+  font-size: 23px;
+  color: #68778a;
+}
+
+.hospital-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: #68778a;
+}
+
+.info-value,
+.doctor-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #182230;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status.available {
+  color: #159a69;
+  background: #e5f7ef;
+}
+
+.status.unavailable {
+  color: #d43d43;
+  background: #fee9e9;
 }
