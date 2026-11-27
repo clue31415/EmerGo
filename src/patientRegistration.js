@@ -79,12 +79,6 @@ function PatientRegistration() {
   return (
     <div className="registration-container">
 
-      {/* 상태바 */}
-      <div className="registration-status-bar">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
-
       {/* 헤더 */}
       <header className="registration-header">
         <button

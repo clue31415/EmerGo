@@ -42,12 +42,6 @@ function HospitalDetail() {
   return (
     <div className="detail-container">
 
-      {/* 상단 상태바 */}
-      <div className="status-bar">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
-
       {/* 헤더 */}
       <header className="detail-header">
         <button

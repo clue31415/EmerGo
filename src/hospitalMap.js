@@ -32,12 +32,6 @@ function HospitalMap() {
   return (
     <div className="hospital-map">
 
-      {/* 상태바 */}
-      <div className="map-status-bar">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
-
       {/* 상단 헤더 */}
       <header className="map-header">
         <button

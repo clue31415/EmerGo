@@ -35,13 +35,6 @@ function Recommendations() {
 
   return (
     <div className="recommend-container">
-
-      {/* 상태바 */}
-      <div className="recommend-status">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
-
       {/* 헤더 */}
       <header className="recommend-header">
         <button

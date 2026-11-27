@@ -99,11 +99,6 @@ function RequestHistory() {
 
   return (
     <div className="history-page">
-      {/* 상태바 */}
-      <div className="history-status-bar">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
 
       {/* 헤더 */}
       <div className="history-header">

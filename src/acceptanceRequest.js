@@ -15,11 +15,6 @@ function AcceptanceRequest() {
 
   return (
     <div className="acceptance-page">
-      {/* 상태 표시줄 */}
-      <div className="acceptance-status">
-        <span>14:24</span>
-        <span>5G ▮▮▮</span>
-      </div>
 
       {/* 상단 헤더 */}
       <header className="acceptance-header">
