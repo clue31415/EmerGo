@@ -410,12 +410,22 @@ button {
   padding: 24px 18px 0;
 }
 
-.hospital-status {
+.hospital-status-available {
   display: inline-block;
   padding: 5px 12px;
   border-radius: 20px;
   background: #e5f7ef;
   color: #159a69;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hospital-status-unavailable {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fee9e9;
+  color: #c73339;
   font-size: 10px;
   font-weight: 700;
 }
@@ -2092,7 +2102,7 @@ button {
   transform: translateX(-50%);
 }
 
-.hospital-status {
+.map-hospital-status {
   position: absolute;
   top: 28px;
   left: 16px;

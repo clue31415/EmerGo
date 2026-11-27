@@ -32,11 +32,11 @@ function HospitalDetail() {
   };
 
   const handleMap = () => {
-    alert("지도 보기 화면으로 이동합니다.");
+    navigate("/hospitalMap");
   };
 
   const handleRequest = () => {
-    alert("병원 수용 요청을 진행합니다.");
+    navigate("/acceptanceRequest");
   };
 
   return (
@@ -63,8 +63,8 @@ function HospitalDetail() {
       {/* 병원 기본정보 */}
       <section className="hospital-basic">
 
-        <span className="hospital-status">
-          수용 가능
+        <span className={`hospital-status-${hospital.beds < hospital.totalBeds ? "available" : "unavailable"}`}>
+          {hospital.beds < hospital.totalBeds ? "수용 가능" : "수용 불가"}
         </span>
 
         <h2>{hospital.name}</h2>
@@ -180,7 +180,7 @@ function HospitalDetail() {
 
         <button
             className="request-button"
-            onClick={() => navigate("/patientRegistration")}
+            onClick={handleRequest}
         >
             수용 요청
         </button>
