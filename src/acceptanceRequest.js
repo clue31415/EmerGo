@@ -1,9 +1,13 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { usePatient } from "./patientContext";
 
 function AcceptanceRequest() {
   const navigate = useNavigate();
+
+  // 저장된 환자 정보 가져오기
+  const { patientData } = usePatient();
 
   const handleBack = () => {
     navigate(-1);
@@ -12,6 +16,18 @@ function AcceptanceRequest() {
   const handleRequest = () => {
     navigate("/waitingResponse");
   };
+
+  // 환자 정보가 없는 경우
+  if (!patientData) {
+    return (
+      <div className="acceptance-page">
+        <p>등록된 환자 정보가 없습니다.</p>
+        <button onClick={() => navigate("/patientRegistration")}>
+          환자 정보 등록하기
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="acceptance-page">
@@ -42,22 +58,22 @@ function AcceptanceRequest() {
       <div className="acceptance-info-card">
         <div className="acceptance-info-row">
           <span>환자</span>
-          <strong>58세 남성</strong>
+          <strong>{patientData.age} {patientData.gender}</strong>
         </div>
 
         <div className="acceptance-info-row">
           <span>부상 종류</span>
-          <strong>외상</strong>
+          <strong>{patientData.injuries.join(", ")}</strong>
         </div>
 
         <div className="acceptance-info-row">
           <span>KTAS 분류</span>
-          <strong>KTAS 3 · 응급</strong>
+          <strong>{patientData.ktas}</strong>
         </div>
 
         <div className="acceptance-info-row">
           <span>의식 / 호흡</span>
-          <strong>의식 있음 / 호흡 정상</strong>
+          <strong>{patientData.consciousness} / {patientData.breathing}</strong>
         </div>
       </div>
 
@@ -69,22 +85,22 @@ function AcceptanceRequest() {
       <div className="acceptance-info-card acceptance-medical-card">
         <div className="acceptance-info-row">
           <span>전문 진료과</span>
-          <strong>외상외과</strong>
+          <strong>{patientData.departments.join(", ")}</strong>
         </div>
 
         <div className="acceptance-info-row">
           <span>의료 시설</span>
-          <strong>CT</strong>
+          <strong>???</strong>
         </div>
       </div>
 
       {/* 예상 도착 시간 */}
       <div className="acceptance-arrival">
         <span>예상 도착 시간</span>
-        <strong>오늘 오후 2:38</strong>
+        <strong>오늘 오후 ?:??</strong>
 
         <div className="acceptance-arrival-badge">
-          약 6분 후
+          약 ??분 후
         </div>
       </div>
 

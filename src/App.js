@@ -6,6 +6,8 @@ import {
   Route,
 } from "react-router-dom";
 
+import { PatientProvider } from "./patientContext";
+
 import Home from "./home";
 import HospitalDetail from "./hospitalDetail";
 import PatientRegistration from "./patientRegistration";
@@ -18,6 +20,7 @@ import HospitalMap from "./hospitalMap";
 
 function App() {
   return (
+    <PatientProvider>
     <BrowserRouter>
       <div className="App">
         <Routes>
@@ -65,6 +68,7 @@ function App() {
         </Routes>
       </div>
     </BrowserRouter>
+    </PatientProvider>
   );
 }
 

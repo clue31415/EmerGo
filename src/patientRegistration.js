@@ -1,10 +1,13 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { usePatient } from "./patientContext";
 import "./App.css";
 
 function PatientRegistration() {
   const navigate = useNavigate();
+
+  const { setPatientData } = usePatient();
 
   // 복수 선택 항목
   const [injuries, setInjuries] = useState([]);
@@ -54,9 +57,14 @@ function PatientRegistration() {
       gender,
     };
 
-    console.log("응급환자 정보:", patientData);
+    //console.log("응급환자 정보:", patientData);
 
-    alert("환자 정보가 입력되었습니다.\n병원 추천 기능과 연결할 수 있습니다.");
+    //alert("환자 정보가 입력되었습니다.\n병원 추천 기능과 연결할 수 있습니다.");
+
+    // 환자 정보를 전역 상태에 저장
+    setPatientData(patientData);
+
+    navigate("/recommendations");
   };
 
   // 선택 버튼
@@ -318,7 +326,7 @@ function PatientRegistration() {
       <footer className="registration-bottom">
         <button
             className="recommend-button"
-            onClick={() => navigate("/recommendations")}
+            onClick={handleSubmit}
         >
             병원 추천받기　›
         </button>
