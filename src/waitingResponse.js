@@ -1,16 +1,25 @@
 
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function WaitingResponse() {
-  const [elapsed, setElapsed] = useState(7);
+  const navigate = useNavigate();
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setElapsed((prev) => prev + 1);
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, []);
+    const navigateTimer = setTimeout(() => {
+      navigate("/transferConfirmed");
+    }, 6000);
+
+    return () => {
+      clearInterval(timer);
+      clearTimeout(navigateTimer);
+    };
+  }, [navigate]);
 
   const formatTime = (seconds) => {
     const min = String(Math.floor(seconds / 60)).padStart(2, "0");
@@ -60,17 +69,18 @@ function WaitingResponse() {
 
       <button
         className="waiting-history-button"
-        onClick={() => alert("요청 내역 페이지로 이동합니다.")}
+        onClick={() => navigate("/requestHistory")}
       >
         요청 내역 보기
       </button>
-
+{/*
       <button
         className="waiting-cancel-button"
         onClick={handleCancel}
       >
         요청 취소
       </button>
+*/}
     </div>
   );
 }
