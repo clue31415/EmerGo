@@ -109,7 +109,7 @@ function RequestHistory() {
       <div className="history-header">
         <span
           className="history-back"
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/")}
         >
           ‹
         </span>
