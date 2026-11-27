@@ -1083,9 +1083,21 @@ button {
 
 
 /* 병원 수용 요청 페이지 */
-
 .acceptance-page {
-  width: 402px;
+  width: 100%;
+  max-width: 402px;
+  min-height: 874px;
+  margin: 0 auto;
+  background: #ffffff;
+  position: relative;
+  padding-bottom: 110px;
+  color: #182230;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.acceptance-page-not-using {
+  width: 100%;
+  max-width: 402px;
   height: 874px;
   margin: 0 auto;
   background: #f5f8fb;
@@ -1097,12 +1109,11 @@ button {
   box-sizing: border-box;
 }
 
-.acceptance-page * {
+.acceptance-page-not-using * {
   box-sizing: border-box;
 }
 
 .acceptance-status {
-  width: 100%;
   height: 24px;
   background: #fff;
   display: flex;
@@ -1166,7 +1177,7 @@ button {
 
 .acceptance-hospital-info {
   margin-left: 14px;
-  padding-top: 12px;
+  padding-top: 0px;
 }
 
 .acceptance-status-badge {
@@ -1180,7 +1191,7 @@ button {
 }
 
 .acceptance-hospital-info h3 {
-  font-size: 17px;
+  font-size: 24px;
   margin: 4px 0;
 }
 
@@ -1197,7 +1208,6 @@ button {
 }
 
 .acceptance-info-card {
-  width: 364px;
   height: 183px;
   margin: 0 auto;
   padding: 0 13px;
@@ -1232,7 +1242,6 @@ button {
 }
 
 .acceptance-arrival {
-  width: 364px;
   height: 72px;
   margin: 20px auto 0;
   background: #1765c1;
@@ -1271,9 +1280,10 @@ button {
 }
 
 .acceptance-bottom {
-  position: sticky;
+  position: fixed;
   bottom: 0;
   width: 100%;
+  max-width: 402px;
   height: 82px;
   margin-top: 40px;
   padding: 12px 19px;

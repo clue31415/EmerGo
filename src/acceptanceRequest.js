@@ -34,9 +34,6 @@ function AcceptanceRequest() {
         <div className="acceptance-hospital-icon">H</div>
 
         <div className="acceptance-hospital-info">
-          <span className="acceptance-status-badge">
-            수용 가능
-          </span>
           <h3>A병원</h3>
           <p>⌖ 1.8km · 약 6분 소요</p>
         </div>
