@@ -6,7 +6,8 @@ function TransferConfirmed() {
   const navigate = useNavigate();
 
   const handleConfirm = () => {
-    alert("환자 이송이 확정되었습니다.");
+    navigate("/requestHistory")
+    //alert("환자 이송이 확정되었습니다.");
     // 실제 이송 확정 API 연동 위치
   };
 
@@ -97,7 +98,7 @@ function TransferConfirmed() {
           className="transfer-confirm-button"
           onClick={handleConfirm}
         >
-          이송 확정
+          확인
         </button>
       </div>
 
