@@ -1,10 +1,11 @@
 
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { usePatient } from "./patientContext";
 
 function AcceptanceRequest() {
   const navigate = useNavigate();
+  const { id } = useParams();
 
   // 저장된 환자 정보 가져오기
   const { patientData } = usePatient();

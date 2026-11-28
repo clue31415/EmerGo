@@ -11,6 +11,7 @@ import { PatientProvider } from "./patientContext";
 import Home from "./home";
 import HospitalDetail from "./hospitalDetail";
 import PatientRegistration from "./patientRegistration";
+import PatientRegistrationWithHospital from "./patientRegistrationWithHospital";
 import Recommendations from "./recommendations";
 import AcceptanceRequest from "./acceptanceRequest";
 import WaitingResponse from "./waitingResponse";
@@ -37,12 +38,17 @@ function App() {
           />
 
           <Route
+            path="/patientRegistrationWithHospital/:id"
+            element={<PatientRegistrationWithHospital />}
+          />
+
+          <Route
             path="/recommendations"
             element={<Recommendations />}
           />
 
           <Route
-            path="/acceptanceRequest"
+            path="/acceptanceRequest/:id"
             element={<AcceptanceRequest />}
           />
 

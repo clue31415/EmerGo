@@ -36,7 +36,7 @@ function HospitalDetail() {
   };
 
   const handleRequest = () => {
-    navigate("/acceptanceRequest");
+    navigate(`/acceptanceRequest/${id}`);
   };
 
   return (
