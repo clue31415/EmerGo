@@ -2,108 +2,6 @@ import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 //import "./App.css";
 
-const hospitals = [
-  {
-    id: 1, name: "A병원", x: 219, y: 163, available: false,
-    distance: "1.8km", time: "6분",
-    location: "중구", beds: 35, totalBeds: 50, doctors: 12,
-    departments: [
-      "응급의학과",
-      "외상외과",
-      "심장내과",
-    ]
-  },
-  {
-    id: 2, name: "B병원", x: 232, y: 62, available: false,
-    distance: "2.4km", time: "9분",
-    location: "종로구", beds: 0, totalBeds: 42, doctors: 9,
-    departments: [
-      "응급의학과",
-      "신경외과",
-      "호흡기내과",
-    ]
-  },
-  {
-    id: 3, name: "C병원", x: 313, y: 199, available: true,
-    distance: "3.1km", time: "11분",
-    location: "성동구", beds: 22, totalBeds: 30, doctors: 7,
-    departments: [
-      "응급의학과",
-      "외상외과",
-      "정형외과",
-    ]
-  },
-  {
-    id: 4, name: "D병원", x: 174, y: 281, available: true,
-    distance: "3.8km", time: "13분",
-    location: "용산구", beds: 17, totalBeds: 36, doctors: 11,
-    departments: [
-      "응급의학과",
-      "심장내과",
-      "신경외과",
-    ]
-  },
-  {
-    id: 5, name: "E병원", x: 335, y: 110, available: true,
-    distance: "4.5km", time: "16분",
-    location: "동대문구", beds: 12, totalBeds: 28, doctors: 6,
-    departments: [
-      "응급의학과",
-      "호흡기내과",
-      "소아청소년과",
-    ]
-  },
-  {
-    id: 6, name: "F병원", x: 281, y: 356, available: true,
-    distance: "5.2km", time: "18분",
-    location: "강남구", beds: 8, totalBeds: 45, doctors: 10,
-    departments: [
-      "응급의학과",
-      "산부인과",
-      "일반외과",
-    ]
-  },
-  {
-    id: 7, name: "G병원", x: 347, y: 274, available: true,
-    distance: "6km", time: "21분",
-    location: "광진구", beds: 14, totalBeds: 32, doctors: 8,
-    departments: [
-      "응급의학과",
-      "신경과",
-      "신경외과",
-    ]
-  },
-  {
-    id: 8, name: "H병원", x: 87, y: 141, available: true,
-    distance: "6.8km", time: "24분",
-    location: "마포구", beds: 19, totalBeds: 40, doctors: 13,
-    departments: [
-      "응급의학과",
-      "흉부외과",
-      "심장내과",
-    ]
-  },
-  {
-    id: 9, name: "I병원", x: 57, y: 320, available: true,
-    distance: "7.6km", time: "27분",
-    location: "영등포구", beds: 6, totalBeds: 24, doctors: 5,
-    departments: [
-      "응급의학과",
-      "정형외과",
-      "성형외과",
-    ]
-  },
-  {
-    id: 10, name: "J병원", x: 351, y: 397, available: true,
-    distance: "8.4km", time: "31분",
-    location: "송파구", beds: 26, totalBeds: 48, doctors: 14,
-    departments: [
-      "응급의학과",
-      "소아외과",
-      "소아청소년과",
-    ]
-  }
-];
 
 // 현재 위치
 const currentLocation = { x: 185, y: 211 };
@@ -131,6 +29,33 @@ export default function HospitalMap() {
   const selectedHospital =
     hospitals.find((hospital) => hospital.id === hospitalId) ||
     hospitals[0];
+
+  const API_URL = "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app/api/hospitals";
+  const [hospitals, setHospitals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchHospitals = async () => {
+      try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error("병원 데이터를 불러오지 못했습니다.");
+        }
+
+        const data = await response.json();
+
+        setHospitals(data.hospitals);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHospitals();
+  }, []);
 
   const route = routes[selectedHospital.id];
 
