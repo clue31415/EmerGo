@@ -68,7 +68,7 @@ function App() {
           />
 
           <Route
-            path="/hospitalMap"
+            path="/hospitalMap/:id"
             element={<HospitalMap />}
           />
         </Routes>
