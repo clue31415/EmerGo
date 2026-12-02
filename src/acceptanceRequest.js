@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { usePatient } from "./patientContext";
@@ -6,108 +7,206 @@ import { usePatient } from "./patientContext";
 const API_BASE_URL =
   "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app";
 
+const COOKIE_NAME = "hospitalRequests";
+
+// 쿠키에서 기존 요청 내역 가져오기
+const getRequestsFromCookie = () => {
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${COOKIE_NAME}=`));
+
+  if (!cookie) return [];
+
+  try {
+    return JSON.parse(
+      decodeURIComponent(cookie.substring(COOKIE_NAME.length + 1))
+    );
+  } catch {
+    return [];
+  }
+};
+
+// 요청 내역 쿠키 저장
+const saveRequestToCookie = (request) => {
+  const requests = getRequestsFromCookie();
+
+  requests.unshift(request);
+
+  const secure =
+    window.location.protocol === "https:" ? "; Secure" : "";
+
+  document.cookie =
+    `${COOKIE_NAME}=${encodeURIComponent(JSON.stringify(requests))}; ` +
+    `path=/; max-age=604800; SameSite=Lax${secure}`;
+};
+
+// 현재 시간
+const getCurrentTime = () => {
+  return new Date().toLocaleTimeString("ko-KR", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
 function AcceptanceRequest() {
   const navigate = useNavigate();
   const { id } = useParams();
 
-    const [hospital, setHospital] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [requesting, setRequesting] = useState(false);
-  
-    useEffect(() => {
-      const fetchHospital = async () => {
-        try {
-          setLoading(true);
-          setError("");
-  
-          const response = await fetch(
-            `${API_BASE_URL}/api/hospitals/${id}`
+  const { patientData } = usePatient();
+
+  const [hospital, setHospital] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [requesting, setRequesting] = useState(false);
+
+  // 병원 정보 조회
+  useEffect(() => {
+    const fetchHospital = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `${API_BASE_URL}/api/hospitals/${id}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "병원 정보를 불러오지 못했습니다."
           );
-  
-          const data = await response.json();
-  
-          if (!response.ok || !data.success) {
-            throw new Error(
-              data.message || "병원 정보를 불러오지 못했습니다."
-            );
-          }
-  
-          setHospital(data.hospital);
-  
-        } catch (err) {
-          console.error("병원 정보 조회 실패:", err);
-          setError(err.message);
-  
-        } finally {
-          setLoading(false);
         }
-      };
-  
-      if (id) {
-        fetchHospital();
-      } else {
-        setError("병원 ID가 없습니다.");
+
+        setHospital(data.hospital);
+
+      } catch (err) {
+        console.error("병원 정보 조회 실패:", err);
+        setError(err.message);
+
+      } finally {
         setLoading(false);
       }
-    }, [id]);
+    };
 
-  // 저장된 환자 정보 가져오기
-  const { patientData } = usePatient();
+    if (id) {
+      fetchHospital();
+    } else {
+      setError("병원 ID가 없습니다.");
+      setLoading(false);
+    }
+  }, [id]);
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  /*const handleRequest = () => {
-    navigate("/waitingResponse");
-  };*/
+  // 요청 내역 생성
+  const createRequestHistory = (status, type) => {
+    const injuries = patientData.injuries?.join(", ") || "정보 없음";
+
+    const request = {
+      id: Date.now(),
+      date: "오늘",
+      hospital: hospital?.name || "병원",
+      detail: `${patientData.age}세 ${patientData.gender} · ${injuries} · ${getCurrentTime()}`,
+      status,
+      type,
+    };
+
+    saveRequestToCookie(request);
+
+    return request;
+  };
+
+  // 수용 요청
   const handleRequest = async () => {
-  try {
-    setRequesting(true);
+    if (requesting || !hospital) return;
 
-    const response = await fetch(
-      `${API_BASE_URL}/api/hospitals/${id}/reserve`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+    try {
+      setRequesting(true);
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/hospitals/${id}/reserve`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "수용 요청에 실패했습니다."
+        );
       }
-    );
 
-    const data = await response.json();
+      // 수용 실패
+      if (!data.available) {
+        createRequestHistory("수용 거절", "rejected");
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "수용 요청에 실패했습니다.");
+        alert("현재 해당 병원은 수용 가능한 병상이 없습니다.");
+
+        // 확인 버튼을 누르면 홈으로 이동
+        navigate("/");
+
+        return;
+      }
+
+      // 수용 성공
+      createRequestHistory("이송 중", "progress");
+
+      navigate(`/waitingResponse/${id}`);
+
+    } catch (err) {
+      console.error("수용 요청 실패:", err);
+
+      // 서버 오류 등 요청 실패도 거절 내역으로 저장
+      createRequestHistory("수용 거절", "rejected");
+
+      alert(
+        err.message || "서버 연결에 실패했습니다."
+      );
+
+      // 확인 버튼을 누르면 홈으로 이동
+      navigate("/");
+
+    } finally {
+      setRequesting(false);
     }
-
-    // 병상 예약 불가능
-    if (!data.available) {
-      alert("현재 해당 병원은 수용 가능한 병상이 없습니다.");
-      return;
-    }
-
-    // 예약 성공
-    navigate(`/waitingResponse/${id}`);
-
-  } catch (err) {
-    console.error("수용 요청 실패:", err);
-    alert(err.message || "서버 연결에 실패했습니다.");
-
-  } finally {
-    setRequesting(false);
-  }
-};
+  };
 
   // 환자 정보가 없는 경우
   if (!patientData) {
     return (
       <div className="acceptance-page">
         <p>등록된 환자 정보가 없습니다.</p>
+
         <button onClick={() => navigate("/patientRegistration")}>
           환자 정보 등록하기
         </button>
+      </div>
+    );
+  }
+
+  // 병원 정보 로딩
+  if (loading) {
+    return (
+      <div className="acceptance-page">
+        병원 정보를 불러오는 중입니다...
+      </div>
+    );
+  }
+
+  if (error || !hospital) {
+    return (
+      <div className="acceptance-page">
+        <p>{error || "병원 정보를 찾을 수 없습니다."}</p>
+        <button onClick={handleBack}>뒤로 가기</button>
       </div>
     );
   }
@@ -120,6 +219,7 @@ function AcceptanceRequest() {
         <button className="acceptance-back" onClick={handleBack}>
           ‹
         </button>
+
         <h2>병원 수용 요청</h2>
       </header>
 
@@ -128,8 +228,8 @@ function AcceptanceRequest() {
         <div className="acceptance-hospital-icon">H</div>
 
         <div className="acceptance-hospital-info">
-          <h3>{hospital?.name}</h3>
-          <p>⌖ {hospital?.distance} · 약 {hospital?.time} 소요</p>
+          <h3>{hospital.name}</h3>
+          <p>⌖ {hospital.distance} · 약 {hospital.time} 소요</p>
         </div>
       </div>
 
@@ -156,7 +256,9 @@ function AcceptanceRequest() {
 
         <div className="acceptance-info-row">
           <span>의식 / 호흡</span>
-          <strong>{patientData.consciousness} / {patientData.breathing}</strong>
+          <strong>
+            {patientData.consciousness} / {patientData.breathing}
+          </strong>
         </div>
       </div>
 
@@ -183,7 +285,7 @@ function AcceptanceRequest() {
         <strong>오늘 오후 ?:??</strong>
 
         <div className="acceptance-arrival-badge">
-          약 {hospital?.time} 후
+          약 {hospital.time} 후
         </div>
       </div>
 
@@ -192,10 +294,12 @@ function AcceptanceRequest() {
         <button
           className="acceptance-request-button"
           onClick={handleRequest}
+          disabled={requesting}
         >
-          수용 요청 보내기
+          {requesting ? "요청 중..." : "수용 요청 보내기"}
         </button>
       </div>
+
     </div>
   );
 }

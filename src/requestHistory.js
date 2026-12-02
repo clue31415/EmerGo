@@ -2,16 +2,36 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const COOKIE_NAME = "hospitalRequests";
+
+// 쿠키에서 요청 내역 가져오기
+const getRequestsFromCookie = () => {
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${COOKIE_NAME}=`));
+
+  if (!cookie) return [];
+
+  try {
+    return JSON.parse(
+      decodeURIComponent(cookie.substring(COOKIE_NAME.length + 1))
+    );
+  } catch {
+    return [];
+  }
+};
+
 function RequestHistory() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("전체");
 
-  const requests = [
+  // 기존 예시 데이터 유지
+  const defaultRequests = [
     {
       id: 1,
       date: "오늘",
       hospital: "A병원",
-      detail: "58세 남성 · 외상 · 오후 2:31",
+      detail: "58세 남성 · 외상 · 오전 10:52",
       status: "이송 중",
       type: "progress",
     },
@@ -41,28 +61,44 @@ function RequestHistory() {
     },
   ];
 
+  // 쿠키 데이터 가져오기
+  const cookieRequests = getRequestsFromCookie();
+
+  // 기존 예시 + 새로 생성된 요청 내역 합치기
+  const requests = [
+    ...cookieRequests,
+    ...defaultRequests,
+  ];
+
+  // 탭에 따른 필터링
   const filteredRequests = requests.filter((request) => {
     if (activeTab === "전체") return true;
+
     if (activeTab === "진행 중") {
       return request.type === "progress";
     }
+
     if (activeTab === "완료") {
       return (
         request.type === "completed" ||
         request.type === "rejected"
       );
     }
+
     return true;
   });
 
+  // 오늘 요청
   const todayRequests = filteredRequests.filter(
     (request) => request.date === "오늘"
   );
 
+  // 어제 요청
   const yesterdayRequests = filteredRequests.filter(
     (request) => request.date === "어제"
   );
 
+  // 요청 카드
   const renderRequest = (request) => (
     <div className="history-card" key={request.id}>
       <div
@@ -127,7 +163,8 @@ function RequestHistory() {
             onClick={() => setActiveTab(tab)}
           >
             {tab}
-            {tab === "전체" && " 4"}
+
+            {tab === "전체" && ` ${requests.length}`}
           </div>
         ))}
 
@@ -166,6 +203,7 @@ function RequestHistory() {
           요청 내역이 없습니다.
         </div>
       )}
+
     </div>
   );
 }
