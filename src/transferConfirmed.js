@@ -62,6 +62,34 @@ function TransferConfirmed() {
     window.location.href = "tel:0000000000";
   };
 
+  const getArrivalTime = () => {
+    if (!hospital?.time) return "--:--";
+
+    const now = new Date();
+
+    const time = hospital.time;
+
+    let totalMinutes = 0;
+
+    const hourMatch = time.match(/(\d+)\s*시간/);
+    const minuteMatch = time.match(/(\d+)\s*분/);
+
+    if (hourMatch) {
+        totalMinutes += Number(hourMatch[1]) * 60;
+    }
+
+    if (minuteMatch) {
+        totalMinutes += Number(minuteMatch[1]);
+    }
+
+    now.setMinutes(now.getMinutes() + totalMinutes);
+
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+
+    return `${hours}:${minutes}`;
+  };
+
   if (loading) {
     return (
       <div className="detail-container">
@@ -133,12 +161,13 @@ function TransferConfirmed() {
 
         <div className="transfer-route-info">
           <span className="transfer-route-distance">
-            추천 경로&nbsp; {hospital?.distance}km · 약 {hospital?.time}
+            추천 경로&nbsp; {hospital?.distance} · 약 {hospital?.time}
           </span>
 
           <span className="transfer-arrival-time">
-            ?:?? 도착
+            {getArrivalTime()} 도착
           </span>
+
         </div>
       </div>
 
