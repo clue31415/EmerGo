@@ -89,7 +89,7 @@ function AcceptanceRequest() {
     }
 
     // 예약 성공
-    navigate("/waitingResponse");
+    navigate(`/waitingResponse/${id}`);
 
   } catch (err) {
     console.error("수용 요청 실패:", err);

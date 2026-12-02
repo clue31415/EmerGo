@@ -1,9 +1,55 @@
 
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+
+// Cloudtype 백엔드 주소
+const API_BASE_URL =
+  "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app";
 
 function TransferConfirmed() {
   const navigate = useNavigate();
+  const { id } = useParams();
+
+    const [hospital, setHospital] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchHospital = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await fetch(
+            `${API_BASE_URL}/api/hospitals/${id}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "병원 정보를 불러오지 못했습니다."
+            );
+            }
+
+            setHospital(data.hospital);
+
+        } catch (err) {
+            console.error("병원 정보 조회 실패:", err);
+            setError(err.message);
+
+        } finally {
+            setLoading(false);
+        }
+        };
+
+        if (id) {
+        fetchHospital();
+        } else {
+        setError("병원 ID가 없습니다.");
+        setLoading(false);
+        }
+    }, [id]);
 
   const handleConfirm = () => {
     //navigate("/requestHistory")
@@ -16,6 +62,14 @@ function TransferConfirmed() {
   const handleCall = () => {
     window.location.href = "tel:0000000000";
   };
+
+  if (loading) {
+    return (
+      <div className="detail-container">
+        <p>병원 정보를 불러오는 중입니다...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="transfer-confirmed-container">
@@ -48,11 +102,11 @@ function TransferConfirmed() {
         </div>
 
         <div className="transfer-hospital-name">
-          ?병원
+          {hospital?.name}
         </div>
 
         <div className="transfer-hospital-address">
-          ???
+          {hospital?.location}
         </div>
 
         <button
@@ -80,7 +134,7 @@ function TransferConfirmed() {
 
         <div className="transfer-route-info">
           <span className="transfer-route-distance">
-            추천 경로&nbsp; ??km · 약 ?분
+            추천 경로&nbsp; {hospital?.distance}km · 약 {hospital?.time}
           </span>
 
           <span className="transfer-arrival-time">

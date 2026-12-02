@@ -53,12 +53,12 @@ function App() {
           />
 
           <Route
-            path="/waitingResponse"
+            path="/waitingResponse/:id"
             element={<WaitingResponse />}
           />
 
           <Route
-            path="/transferConfirmed"
+            path="/transferConfirmed/:id"
             element={<TransferConfirmed />}
           />
 

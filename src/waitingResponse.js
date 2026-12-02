@@ -1,9 +1,10 @@
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 function WaitingResponse() {
   const navigate = useNavigate();
+  const { id } = useParams();
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -12,7 +13,7 @@ function WaitingResponse() {
     }, 1000);
 
     const navigateTimer = setTimeout(() => {
-      navigate("/transferConfirmed");
+      navigate(`/transferConfirmed/${id}`);
     }, 6000);
 
     return () => {
