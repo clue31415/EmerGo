@@ -1,11 +1,56 @@
-
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { usePatient } from "./patientContext";
+
+// Cloudtype 백엔드 주소
+const API_BASE_URL =
+  "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app";
 
 function AcceptanceRequest() {
   const navigate = useNavigate();
   const { id } = useParams();
+
+    const [hospital, setHospital] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [requesting, setRequesting] = useState(false);
+  
+    useEffect(() => {
+      const fetchHospital = async () => {
+        try {
+          setLoading(true);
+          setError("");
+  
+          const response = await fetch(
+            `${API_BASE_URL}/api/hospitals/${id}`
+          );
+  
+          const data = await response.json();
+  
+          if (!response.ok || !data.success) {
+            throw new Error(
+              data.message || "병원 정보를 불러오지 못했습니다."
+            );
+          }
+  
+          setHospital(data.hospital);
+  
+        } catch (err) {
+          console.error("병원 정보 조회 실패:", err);
+          setError(err.message);
+  
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      if (id) {
+        fetchHospital();
+      } else {
+        setError("병원 ID가 없습니다.");
+        setLoading(false);
+      }
+    }, [id]);
 
   // 저장된 환자 정보 가져오기
   const { patientData } = usePatient();
@@ -14,9 +59,46 @@ function AcceptanceRequest() {
     navigate(-1);
   };
 
-  const handleRequest = () => {
+  /*const handleRequest = () => {
     navigate("/waitingResponse");
-  };
+  };*/
+  const handleRequest = async () => {
+  try {
+    setRequesting(true);
+
+    const response = await fetch(
+      `${API_BASE_URL}/api/hospitals/${id}/reserve`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "수용 요청에 실패했습니다.");
+    }
+
+    // 병상 예약 불가능
+    if (!data.available) {
+      alert("현재 해당 병원은 수용 가능한 병상이 없습니다.");
+      return;
+    }
+
+    // 예약 성공
+    navigate("/waitingResponse");
+
+  } catch (err) {
+    console.error("수용 요청 실패:", err);
+    alert(err.message || "서버 연결에 실패했습니다.");
+
+  } finally {
+    setRequesting(false);
+  }
+};
 
   // 환자 정보가 없는 경우
   if (!patientData) {
@@ -46,8 +128,8 @@ function AcceptanceRequest() {
         <div className="acceptance-hospital-icon">H</div>
 
         <div className="acceptance-hospital-info">
-          <h3>A병원</h3>
-          <p>⌖ 1.8km · 약 6분 소요</p>
+          <h3>{hospital?.name}</h3>
+          <p>⌖ {hospital?.distance}km · 약 {hospital?.time}분 소요</p>
         </div>
       </div>
 
@@ -101,7 +183,7 @@ function AcceptanceRequest() {
         <strong>오늘 오후 ?:??</strong>
 
         <div className="acceptance-arrival-badge">
-          약 ??분 후
+          약 {hospital?.time} 후
         </div>
       </div>
 

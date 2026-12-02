@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 //import "./App.css";
 
@@ -26,14 +26,14 @@ export default function HospitalMap() {
 
   const hospitalId = Number(id);
 
-  const selectedHospital =
-    hospitals.find((hospital) => hospital.id === hospitalId) ||
-    hospitals[0];
 
   const API_URL = "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app/api/hospitals";
   const [hospitals, setHospitals] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const selectedHospital =
+  hospitals?.find((hospital) => hospital.id === hospitalId) ||
+  hospitals[0];
 
   useEffect(() => {
     const fetchHospitals = async () => {
@@ -57,9 +57,9 @@ export default function HospitalMap() {
     fetchHospitals();
   }, []);
 
-  const route = routes[selectedHospital.id];
+  const route = routes[selectedHospital?.id];
 
-  const isAvailable = selectedHospital.available;
+  const isAvailable = selectedHospital?.available;
 
   return (
     <div className="hospital-map-page">
@@ -73,7 +73,7 @@ export default function HospitalMap() {
           ‹
         </button>
 
-        <h1>{selectedHospital.name} 이동 경로</h1>
+        <h1>{selectedHospital?.name} 이동 경로</h1>
       </header>
 
       {/* 지도 */}
@@ -117,7 +117,7 @@ export default function HospitalMap() {
           </svg>
 
           {/* 병원 마커 */}
-          {hospitals.map((hospital) => {
+          {hospitals?.map((hospital) => {
             const selected = hospital.id === selectedHospital.id;
 
             return (
@@ -193,18 +193,18 @@ export default function HospitalMap() {
           ● {isAvailable ? "수용 가능" : "수용 불가"}
         </div>
 
-        <h2>{selectedHospital.name}</h2>
+        <h2>{selectedHospital?.name}</h2>
 
         <p className="hospital-distance">
           중구 ·{" "}
-          {selectedHospital.distance || "거리 정보 없음"}
+          {selectedHospital?.distance || "거리 정보 없음"}
           {" · "}
-          예상 {selectedHospital.time || "시간 정보 없음"}
+          예상 {selectedHospital?.time || "시간 정보 없음"}
         </p>
 
         <div className="route-info">
           <strong>
-            현재 위치 → {selectedHospital.name}
+            현재 위치 → {selectedHospital?.name}
           </strong>
 
           <p>
@@ -216,7 +216,7 @@ export default function HospitalMap() {
           <button
             className="detail-button"
             onClick={() =>
-              navigate(`/hospital/${selectedHospital.id}`)
+              navigate(`/hospital/${selectedHospital?.id}`)
             }
           >
             상세정보
@@ -226,7 +226,7 @@ export default function HospitalMap() {
             className="request-button"
             disabled={!isAvailable}
             onClick={() =>
-              navigate(`/hospital/${selectedHospital.id}/register`)
+              navigate(`/hospital/${selectedHospital?.id}/register`)
             }
           >
             환자 등록 후 수용 요청

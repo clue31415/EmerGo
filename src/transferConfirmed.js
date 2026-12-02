@@ -6,7 +6,9 @@ function TransferConfirmed() {
   const navigate = useNavigate();
 
   const handleConfirm = () => {
-    navigate("/requestHistory")
+    //navigate("/requestHistory")
+    navigate("/")
+    
     //alert("환자 이송이 확정되었습니다.");
     // 실제 이송 확정 API 연동 위치
   };
