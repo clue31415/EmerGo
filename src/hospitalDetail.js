@@ -53,7 +53,7 @@ function HospitalDetail() {
   }, [id]);
 
   const handleMap = () => {
-    navigate("/hospitalMap");
+    navigate(`/hospitalMap/${id}`);
   };
 
   const handleRequest = () => {

@@ -1,45 +1,25 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./App.css";
 
-const hospitals = [
-  {
-    id: 1,
-    name: "A병원",
-    distance: 1.8,
-    beds: 35,
-    totalBeds: 50,
-    doctors: 12,
-  },
-  {
-    id: 2,
-    name: "B병원",
-    distance: 2.4,
-    beds: 0,
-    totalBeds: 42,
-    doctors: 9,
-  },
-  {
-    id: 3,
-    name: "C병원",
-    distance: 3.1,
-    beds: 22,
-    totalBeds: 30,
-    doctors: 7,
-  },
-];
+// 백엔드 주소
+const API_BASE_URL =
+  "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app";
 
 
 function HospitalCard({ hospital }) {
   const navigate = useNavigate();
 
-  const isAvailable = hospital.beds > 0;
+  // 수용 가능 여부
+  const isAvailable = hospital.available;
 
   return (
     <div
       className="hospital-card"
-      onClick={() => navigate(`/patientRegistrationWithHospital/${hospital.id}`)}
+      onClick={() =>
+        navigate(`/patientRegistrationWithHospital/${hospital.id}`)
+      }
     >
       {/* 병원 이름 */}
       <div className="hospital-header">
@@ -52,10 +32,10 @@ function HospitalCard({ hospital }) {
 
       {/* 거리 정보 */}
       <div className="hospital-distance">
-        ⌖ {hospital.distance.toFixed(1)}km · 차량 이동
+        ⌖ {parseFloat(hospital.distance).toFixed(1)}km · 차량 이동
       </div>
 
-      {/* 병원 상세 정보 - 반드시 카드 내부에 배치 */}
+      {/* 병원 상세 정보 */}
       <div className="hospital-info">
 
         <div className="info-item">
@@ -93,12 +73,53 @@ function HospitalCard({ hospital }) {
   );
 }
 
+
 function Home() {
   const navigate = useNavigate();
+
+  const [hospitals, setHospitals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
   const [sortType, setSortType] = useState("distance");
 
+
+  // 서버에서 전체 병원 정보 가져오기
+  useEffect(() => {
+    const fetchHospitals = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `${API_BASE_URL}/api/hospitals`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "병원 정보를 불러오지 못했습니다."
+          );
+        }
+
+        setHospitals(data.hospitals);
+
+      } catch (err) {
+        console.error("병원 정보 조회 실패:", err);
+        setError(err.message);
+
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHospitals();
+  }, []);
+
+
+  // 검색 및 정렬
   const filteredHospitals = useMemo(() => {
     return hospitals
       .filter((hospital) =>
@@ -108,12 +129,17 @@ function Home() {
       )
       .sort((a, b) => {
         if (sortType === "distance") {
-          return a.distance - b.distance;
+          return parseFloat(a.distance) - parseFloat(b.distance);
         }
 
-        return b.beds - a.beds;
+        // 잔여 병상 수 내림차순
+        const remainingA = a.totalBeds - a.beds;
+        const remainingB = b.totalBeds - b.beds;
+
+        return remainingB - remainingA;
       });
-  }, [search, sortType]);
+  }, [hospitals, search, sortType]);
+
 
   return (
     <div className="app-container">
@@ -132,10 +158,12 @@ function Home() {
         </button>
       </header>
 
+
       {/* 현재 위치 */}
       <div className="location">
         ● 현재 위치: 서울특별시 중구
       </div>
+
 
       {/* 검색 */}
       <div className="search-box">
@@ -158,6 +186,7 @@ function Home() {
           </button>
         )}
       </div>
+
 
       {/* 정렬 및 지도 */}
       <div className="filter-row">
@@ -189,8 +218,8 @@ function Home() {
         </button>
       </div>
 
-      {/* 병원 목록 */}
 
+      {/* 병원 목록 */}
       <section className="hospital-section">
 
         <div className="section-title">
@@ -201,25 +230,45 @@ function Home() {
           </span>
         </div>
 
-        {/* 모든 병원 카드는 이 리스트 안에 생성 */}
+
         <div className="hospital-list">
 
-          {filteredHospitals.map((hospital) => (
-            <HospitalCard
-              key={hospital.id}
-              hospital={hospital}
-            />
-          ))}
-
-          {filteredHospitals.length === 0 && (
+          {/* 로딩 */}
+          {loading && (
             <div className="empty-message">
-              검색 결과가 없습니다.
+              병원 정보를 불러오는 중입니다...
             </div>
+          )}
+
+          {/* 에러 */}
+          {!loading && error && (
+            <div className="empty-message">
+              {error}
+            </div>
+          )}
+
+          {/* 병원 목록 */}
+          {!loading && !error && (
+            <>
+              {filteredHospitals.map((hospital) => (
+                <HospitalCard
+                  key={hospital.id}
+                  hospital={hospital}
+                />
+              ))}
+
+              {filteredHospitals.length === 0 && (
+                <div className="empty-message">
+                  검색 결과가 없습니다.
+                </div>
+              )}
+            </>
           )}
 
         </div>
 
       </section>
+
 
       {/* 하단 버튼 */}
       <footer className="bottom-bar">
