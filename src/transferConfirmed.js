@@ -48,11 +48,11 @@ function TransferConfirmed() {
         </div>
 
         <div className="transfer-hospital-name">
-          A병원
+          ?병원
         </div>
 
         <div className="transfer-hospital-address">
-          서울 중구 을지로 245
+          ???
         </div>
 
         <button
@@ -80,11 +80,11 @@ function TransferConfirmed() {
 
         <div className="transfer-route-info">
           <span className="transfer-route-distance">
-            추천 경로&nbsp; 1.8km · 약 6분
+            추천 경로&nbsp; ??km · 약 ?분
           </span>
 
           <span className="transfer-arrival-time">
-            2:38 도착
+            ?:?? 도착
           </span>
         </div>
       </div>
