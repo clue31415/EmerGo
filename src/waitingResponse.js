@@ -2,11 +2,57 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+// Cloudtype 백엔드 주소
+const API_BASE_URL =
+  "https://port-0-node-express-m2ppprfddd83a9c3.sel4.cloudtype.app";
+
 function WaitingResponse() {
   const navigate = useNavigate();
   const { id } = useParams();
   const [elapsed, setElapsed] = useState(0);
 
+  const [hospital, setHospital] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [requesting, setRequesting] = useState(false);
+
+  useEffect(() => {
+    const fetchHospital = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `${API_BASE_URL}/api/hospitals/${id}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "병원 정보를 불러오지 못했습니다."
+          );
+        }
+
+        setHospital(data.hospital);
+
+      } catch (err) {
+        console.error("병원 정보 조회 실패:", err);
+        setError(err.message);
+
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchHospital();
+    } else {
+      setError("병원 ID가 없습니다.");
+      setLoading(false);
+    }
+  }, [id]);
+  
   useEffect(() => {
     const timer = setInterval(() => {
       setElapsed((prev) => prev + 1);
@@ -14,7 +60,7 @@ function WaitingResponse() {
 
     const navigateTimer = setTimeout(() => {
       navigate(`/transferConfirmed/${id}`);
-    }, 6000);
+    }, 4000);
 
     return () => {
       clearInterval(timer);
@@ -47,7 +93,7 @@ function WaitingResponse() {
       </div>
 
       <div className="waiting-title">
-        A병원에
+        {hospital?.name}에
         <br />
         수용 요청을 보냈습니다
       </div>

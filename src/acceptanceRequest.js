@@ -129,7 +129,7 @@ function AcceptanceRequest() {
 
         <div className="acceptance-hospital-info">
           <h3>{hospital?.name}</h3>
-          <p>⌖ {hospital?.distance}km · 약 {hospital?.time}분 소요</p>
+          <p>⌖ {hospital?.distance} · 약 {hospital?.time} 소요</p>
         </div>
       </div>
 

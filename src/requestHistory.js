@@ -19,7 +19,7 @@ function RequestHistory() {
       id: 2,
       date: "오늘",
       hospital: "B병원",
-      detail: "58세 남성 · 외상 · 오전 11:18",
+      detail: "58세 남성 · 외상 · 오전 10:18",
       status: "수용 거절",
       type: "rejected",
     },

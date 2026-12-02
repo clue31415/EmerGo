@@ -212,7 +212,7 @@ function Home() {
 
         <button
           className="map-button"
-          onClick={() => navigate("/hospitalMap")}
+          onClick={() => navigate("/hospitalMap/1")}
         >
           ⌖ 지도 보기
         </button>
