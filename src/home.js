@@ -18,7 +18,7 @@ function HospitalCard({ hospital }) {
     <div
       className="hospital-card"
       onClick={() =>
-        navigate(`/patientRegistrationWithHospital/${hospital.id}`)
+        navigate(`/hospital/${hospital.id}`)
       }
     >
       {/* 병원 이름 */}

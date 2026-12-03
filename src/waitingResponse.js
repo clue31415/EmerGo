@@ -60,7 +60,7 @@ function WaitingResponse() {
 
     const navigateTimer = setTimeout(() => {
       navigate(`/transferConfirmed/${id}`);
-    }, 4000);
+    }, 2500);
 
     return () => {
       clearInterval(timer);

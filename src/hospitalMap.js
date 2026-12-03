@@ -117,8 +117,9 @@ export default function HospitalMap() {
           </svg>
 
           {/* 병원 마커 */}
+
           {hospitals?.map((hospital) => {
-            const selected = hospital.id === selectedHospital.id;
+            const selected = String(hospital.id) === String(hospitalId);
 
             return (
               <div
@@ -128,7 +129,9 @@ export default function HospitalMap() {
                   left: `${hospital.x}px`,
                   top: `${hospital.y}px`,
                   zIndex: selected ? 5 : 2,
+                  cursor: "pointer",
                 }}
+                onClick={() => navigate(`/hospitalMap/${hospital.id}`)}
               >
                 <div
                   className={`marker-circle ${
@@ -181,9 +184,10 @@ export default function HospitalMap() {
       </section>
 
       {/* 하단 병원 정보 */}
-      <section className="hospital-info">
+      <footer className="x-map-detail-bottom">
+      <section className="map-hospital-info">
 
-        <div className="drag-handle" />
+        {/*<div className="map-drag-handle" />*/}
 
         <div
           className={`availability ${
@@ -202,6 +206,7 @@ export default function HospitalMap() {
           예상 {selectedHospital?.time || "시간 정보 없음"}
         </p>
 
+        {/*
         <div className="route-info">
           <strong>
             현재 위치 → {selectedHospital?.name}
@@ -211,7 +216,8 @@ export default function HospitalMap() {
             선택한 병원까지의 가상 이동 경로입니다.
           </p>
         </div>
-
+        */}
+        
         <div className="info-buttons">
           <button
             className="detail-button"
@@ -226,14 +232,14 @@ export default function HospitalMap() {
             className="request-button"
             disabled={!isAvailable}
             onClick={() =>
-              navigate(`/hospital/${selectedHospital?.id}/register`)
+              navigate(`/patientRegistrationWithHospital/${selectedHospital?.id}`)
             }
           >
             환자 등록 후 수용 요청
           </button>
         </div>
-
       </section>
+      </footer>
 
       <style>{`
         * {
@@ -243,13 +249,13 @@ export default function HospitalMap() {
         .hospital-map-page {
           width: 100%;
           max-width: 402px;
-          min-height: 874px;
+          //min-height: 874px;
           margin: 0 auto;
           background: #f5f8fb;
           font-family: 'Noto Sans KR', sans-serif;
           color: #182230;
           overflow: hidden;
-          position: relative;
+          //position: relative;
         }
 
         .status-bar {
@@ -505,18 +511,21 @@ export default function HospitalMap() {
           z-index: 8;
         }
 
-        .hospital-info {
-          position: relative;
-          width: calc(100% - 20px);
+        .map-hospital-info 
+          position: fixed;
+          width: calc(100% - 30px);          
           min-height: 300px;
-          margin: 0 10px;
-          background: white;
+          margin: 0 0px;
           border-radius: 18px;
           padding: 24px 16px 16px;
           z-index: 10;
+          margin-top: 9px;
+          padding: 4px 11px;
+          gap: 1px;
+          background: #f6f8fb;
         }
 
-        .drag-handle {
+        .map-drag-handle {
           position: absolute;
           top: 8px;
           left: 50%;
@@ -528,6 +537,8 @@ export default function HospitalMap() {
         }
 
         .availability {
+          display: flex;
+          margin: 10px;
           font-size: 14px;
           font-weight: bold;
         }
@@ -540,15 +551,16 @@ export default function HospitalMap() {
           color: #c73339;
         }
 
-        .hospital-info h2 {
-          font-size: 23px;
-          margin: 10px 0 4px;
+        .map-hospital-info h2 {
+          display: flex;
+          font-size: 30px;
+          margin: 10px 10px 4px;
         }
 
         .hospital-distance {
           color: #526477;
           font-size: 14px;
-          margin: 0;
+          margin: 5px 10px;
         }
 
         .route-info {
@@ -623,138 +635,3 @@ export default function HospitalMap() {
     </div>
   );
 }
-
-/*
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./App.css";
-
-function HospitalMap() {
-  const navigate = useNavigate();
-  const [selectedHospital, setSelectedHospital] = useState({
-    name: "A병원",
-    status: "수용 가능",
-    distance: "1.8km",
-    time: "약 6분",
-    color: "#159A69",
-  });
-
-  const hospitals = [
-    { id: 1, name: "A병원", x: 108, y: 216, color: "#159A69", status: "수용 가능" },
-    { id: 2, name: "B병원", x: 288, y: 195, color: "#D98220", status: "제한적" },
-    { id: 3, name: "C병원", x: 221, y: 340, color: "#159A69", status: "수용 가능" },
-    { id: 4, name: "D병원", x: 92, y: 443, color: "#D43D43", status: "수용 불가" },
-    { id: 5, name: "E병원", x: 314, y: 484, color: "#159A69", status: "수용 가능" },
-  ];
-
-  const handleHospitalClick = (hospital) => {
-    setSelectedHospital({
-      ...hospital,
-      distance: hospital.id === 1 ? "1.8km" : "2.4km",
-      time: hospital.id === 1 ? "약 6분" : "약 8분",
-    });
-  };
-
-  return (
-    <div className="hospital-map">
-
-      <header className="map-header">
-        <button
-          className="map-back"
-          onClick={() => navigate(-1)}
-        >
-          ‹
-        </button>
-        <span>주변 병원 지도</span>
-      </header>
-
-      <div className="map-area">
-
-        <div className="map-road road-1" />
-        <div className="map-road road-2" />
-        <div className="map-road road-3" />
-        <div className="map-road road-4" />
-        <div className="map-road road-5" />
-
-        <div className="map-legend">
-          <span className="legend-green">● 수용 가능</span>
-          <span className="legend-orange">● 제한적</span>
-          <span className="legend-red">● 수용 불가</span>
-        </div>
-
-        {hospitals.map((hospital) => (
-          <button
-            key={hospital.id}
-            className="hospital-marker"
-            style={{
-              top: hospital.y,
-              left: hospital.x,
-              backgroundColor: hospital.color,
-            }}
-            onClick={() => handleHospitalClick(hospital)}
-            aria-label={hospital.name}
-          >
-            H
-          </button>
-        ))}
-
-        <div className="current-location" />
-
-      </div>
-
-      <div className="hospital-info">
-
-        <div className="info-handle" />
-
-        <div
-          className="hospital-status"
-          style={{
-            backgroundColor:
-              selectedHospital.color === "#159A69"
-                ? "#E5F7EF"
-                : selectedHospital.color === "#D98220"
-                ? "#FFF2DF"
-                : "#FEE9E9",
-            color: selectedHospital.color,
-          }}
-        >
-          {selectedHospital.status}
-        </div>
-
-        <h2>{selectedHospital.name}</h2>
-
-        <p className="hospital-distance">
-          ⌖ {selectedHospital.distance} · ◷ {selectedHospital.time}
-        </p>
-
-        <p className="hospital-route">
-          현재 위치　- - - - - - -　{selectedHospital.name}
-        </p>
-
-        <div className="hospital-actions">
-          <button
-            className="detail-button"
-            onClick={() =>
-              navigate(`/hospital/${selectedHospital.id}`)
-            }
-          >
-            상세정보
-          </button>
-
-          <button
-            className="request-button"
-            onClick={() => navigate("/acceptanceRequest")}
-            disabled={selectedHospital.status === "수용 불가"}
-          >
-            수용 요청
-          </button>
-        </div>
-
-      </div>
-
-    </div>
-  );
-}
-
-export default HospitalMap;
-*/

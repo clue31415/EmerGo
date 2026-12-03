@@ -58,6 +58,7 @@ function HospitalDetail() {
 
   const handleRequest = () => {
     navigate(`/acceptanceRequest/${id}`);
+    //navigate(`/patientRegistrationWithHospital/${selectedHospital?.id}`);
   };
 
   if (loading) {
@@ -80,6 +81,7 @@ function HospitalDetail() {
   }
 
   return (
+    <div className="hospital-detail-page">
     <div className="detail-container">
 
       {/* 헤더 */}
@@ -210,6 +212,7 @@ function HospitalDetail() {
 
       </footer>
 
+    </div>
     </div>
   );
 }

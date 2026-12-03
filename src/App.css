@@ -106,9 +106,10 @@ button {
 .request {
   margin-left: auto;
   color: white;
+  background-color: transparent;
   font-size: 10px;
   font-weight: 700;
-  white-space: nowrap;
+  /*white-space: nowrap;*/
 }
 
 /* 위치 */
@@ -359,7 +360,8 @@ button {
 .detail-container {
   width: 100%;
   max-width: 402px;
-  min-height: 874px;
+  /*min-height: 874px;*/
+  height: auto;
   margin: 0 auto;
   background: #ffffff;
   position: relative;
@@ -582,6 +584,21 @@ button {
   z-index: 10;
 }
 
+/* 맵 하단 버튼 */
+.map-detail-bottom {
+  width: 100%;
+  max-width: 402px;
+  height: auto;
+  padding: 12px 18px;
+  position: fixed;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 11px;
+  z-index: 10;
+}
+
 .detail-map-button {
   width: 146px;
   height: 53px;
@@ -601,6 +618,11 @@ button {
   font-size: 15px;
   font-weight: 700;
   box-shadow: 0 5px 14px rgba(23, 101, 193, 0.18);
+}
+
+.request-button:disabled {
+  background: #aab7c5;
+  cursor: not-allowed;
 }
 
 @media (max-width: 360px) {
@@ -1083,10 +1105,23 @@ button {
 
 
 /* 병원 수용 요청 페이지 */
+.hospital-detail-page {
+  width: 100%;
+  max-width: 402px;
+  /*min-height: 874px;*/
+  margin: 0 auto;
+  background: #ffffff;
+  position: relative;
+  padding-bottom: 110px;
+  color: #182230;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/* 병원 수용 요청 페이지 */
 .acceptance-page {
   width: 100%;
   max-width: 402px;
-  min-height: 874px;
+  /*min-height: 874px;*/
   margin: 0 auto;
   background: #ffffff;
   position: relative;
@@ -1209,9 +1244,9 @@ button {
 
 .acceptance-info-card {
   height: 183px;
-  margin: 0 auto;
-  padding: 0 13px;
-  background: #fff;
+  margin: 26px 18px 10px;
+  padding: 0 30px;
+  background: #e8f4ff;
   border-radius: 12px;
 }
 
@@ -1238,12 +1273,12 @@ button {
 }
 
 .acceptance-medical-card {
-  height: 101px;
+  height: 50px;
 }
 
 .acceptance-arrival {
   height: 72px;
-  margin: 20px auto 0;
+  margin: 26px 18px 10px;
   background: #1765c1;
   border-radius: 12px;
   padding: 10px 15px;
@@ -1993,6 +2028,7 @@ button {
    주변 병원 지도
 ========================= */
 
+/*
 .hospital-map {
   width: 100%;
   max-width: 402px;
@@ -2225,7 +2261,7 @@ button {
   cursor: not-allowed;
 }
 
-
+*/
 
 /* 병원 목록 영역 */
 .app-container .hospital-section {

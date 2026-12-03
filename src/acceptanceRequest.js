@@ -49,6 +49,28 @@ const getCurrentTime = () => {
   });
 };
 
+// 예상 도착 시간 계산
+const getEstimatedArrivalTime = (travelTime) => {
+  const now = new Date();
+
+  // 소요 시간에서 숫자 추출 (예: "1시간 30분", "30분")
+  const hours = travelTime.match(/(\d+)\s*시간/);
+  const minutes = travelTime.match(/(\d+)\s*분/);
+
+  const totalMinutes =
+    (hours ? Number(hours[1]) * 60 : 0) +
+    (minutes ? Number(minutes[1]) : 0);
+
+  // 예상 소요 시간 더하기
+  now.setMinutes(now.getMinutes() + totalMinutes);
+
+  return now.toLocaleTimeString("ko-KR", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
 function AcceptanceRequest() {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -59,6 +81,22 @@ function AcceptanceRequest() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [requesting, setRequesting] = useState(false);
+
+    // 환자 정보가 없는 경우
+  if (!patientData) {
+    navigate(`/patientRegistrationWithHospital/${id}`);
+    /*
+    return (
+      <div className="acceptance-page">
+        <p>등록된 환자 정보가 없습니다.</p>
+
+        <button onClick={() => navigate("/patientRegistration")}>
+          환자 정보 등록하기
+        </button>
+      </div>
+    );
+    */
+  }
 
   // 병원 정보 조회
   useEffect(() => {
@@ -180,19 +218,6 @@ function AcceptanceRequest() {
     }
   };
 
-  // 환자 정보가 없는 경우
-  if (!patientData) {
-    return (
-      <div className="acceptance-page">
-        <p>등록된 환자 정보가 없습니다.</p>
-
-        <button onClick={() => navigate("/patientRegistration")}>
-          환자 정보 등록하기
-        </button>
-      </div>
-    );
-  }
-
   // 병원 정보 로딩
   if (loading) {
     return (
@@ -273,16 +298,21 @@ function AcceptanceRequest() {
           <strong>{patientData.departments.join(", ")}</strong>
         </div>
 
+        {/*
         <div className="acceptance-info-row">
           <span>의료 시설</span>
           <strong>???</strong>
         </div>
+        */}
       </div>
 
       {/* 예상 도착 시간 */}
       <div className="acceptance-arrival">
         <span>예상 도착 시간</span>
-        <strong>오늘 오후 ?:??</strong>
+        {/*<strong>오늘 오후 ?:??</strong>*/}
+        <strong>
+          오늘 {getEstimatedArrivalTime(hospital.time)}
+        </strong>
 
         <div className="acceptance-arrival-badge">
           약 {hospital.time} 후
